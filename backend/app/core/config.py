@@ -1,19 +1,25 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    APP_NAME: str = "Enterprise RAG Platform"
-    APP_VERSION: str = "0.1.0"
 
-    DEBUG: bool = True
+    app_name: str = "Enterprise RAG Platform"
+    app_version: str = "0.1.0"
 
-    HOST: str = "0.0.0.0"
-    PORT: int = 8000
+    debug: bool = True
 
-    LOG_LEVEL: str = "INFO"
+    host: str = "0.0.0.0"
+    port: int = 8000
 
-    class Config:
-        env_file = ".env"
+    log_level: str = "INFO"
+
+    database_url: str
+
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        extra="ignore"
+    )
 
 
 settings = Settings()
